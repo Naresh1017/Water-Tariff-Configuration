@@ -1,0 +1,60 @@
+
+#include <stdio.h>
+
+/* Configuration Section */
+
+/* Macro: central tariff rates */
+#define DOMESTIC_TARIFF  5.00
+#define COMMERCIAL_TARIFF 10.00
+
+/* Typed constant: fixed billing charge */
+const double SERVICE_CHARGE = 25.00;
+
+/* Enum: customer categories */
+enum CustomerType
+{
+    DOMESTIC = 1,
+    COMMERCIAL = 2
+};
+
+/* Conditional compilation for diagnostics */
+#ifdef DEBUG
+#define DEBUG_PRINT(msg) printf("DEBUG: %s\n", msg)
+#else
+#define DEBUG_PRINT(msg) ((void)0)
+#endif
+
+/* Tariff calculation function */
+double calculateBill(int units, enum CustomerType type)
+{
+    double tariff;
+    double bill;
+
+    if (type == DOMESTIC)
+    {
+        tariff = DOMESTIC_TARIFF;
+    }
+    else
+    {
+        tariff = COMMERCIAL_TARIFF;
+    }
+
+    bill = (units * tariff) + SERVICE_CHARGE;
+
+    DEBUG_PRINT("Tariff calculation completed");
+
+    return bill;
+}
+
+int main(void)
+{
+    int units = 100;
+    double bill;
+
+    bill = calculateBill(units, DOMESTIC);
+
+    printf("Water Consumption: %d units\n", units);
+    printf("Domestic Water Bill: Rs. %.2f\n", bill);
+
+    return 0;
+}
